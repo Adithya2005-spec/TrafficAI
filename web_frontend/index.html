@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficAI | Intelligent Traffic Assistant</title>
+    <meta name="description" content="AI-Powered Smart City Mobility Assistant for real-time traffic prediction and emergency routing.">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Traffic<span>AI</span></h1>
+            </div>
+            
+            <nav>
+                <div class="nav-group">
+                    <span class="nav-label">Main Navigation</span>
+                    <a href="#" class="nav-item active" id="nav-map">
+                        <i class="icon-map"></i> Live Traffic
+                    </a>
+                    <a href="#" class="nav-item" id="nav-routes">
+                        <i class="icon-route"></i> Smart Routing
+                    </a>
+                    <a href="#" class="nav-item" id="nav-emergency">
+                        <i class="icon-emergency"></i> Emergency Mode
+                    </a>
+                </div>
+            </nav>
+
+            <div class="ai-status glass">
+                <div class="ai-status-header">
+                    <h3>AI Engine Status</h3>
+                    <span class="status-indicator online" id="engine-indicator"></span>
+                </div>
+                <div class="status-box">
+                    <p id="engine-status">Neural engine is analyzing traffic nodes.</p>
+                    <div class="warning-badge" id="warning-badge" style="display: none;">WARNING</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="engine-progress" style="width: 85%;"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search destination...">
+                    <button class="btn-primary" id="btn-search">Search</button>
+                </div>
+                <div class="user-profile">
+                    <div class="notification-bell">
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="avatar">JS</div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Map Section -->
+                <div class="map-section glass">
+                    <div id="map"></div>
+                    <div class="map-overlay">
+                        <div class="legend">
+                            <span class="legend-item"><span class="dot low"></span> Low</span>
+                            <span class="legend-item"><span class="dot medium"></span> Moderate</span>
+                            <span class="legend-item"><span class="dot high"></span> Congested</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="stats-section">
+                    <div class="card glass prediction-card">
+                        <div class="card-header">
+                            <h3>Congestion Prediction</h3>
+                            <span class="chip" id="congestion-level">Analyzing...</span>
+                        </div>
+                        <div class="prediction-content">
+                            <div class="prediction-main">
+                                <span class="prediction-value" id="confidence-value">--%</span>
+                                <span class="prediction-label">AI Confidence</span>
+                            </div>
+                            <div class="prediction-trends">
+                                <div class="trend-item">
+                                    <span>30 mins</span>
+                                    <strong id="trend-30">--</strong>
+                                </div>
+                                <div class="trend-divider"></div>
+                                <div class="trend-item">
+                                    <span>60 mins</span>
+                                    <strong id="trend-60">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card glass routing-card">
+                        <div class="card-header">
+                            <h3>Active Route</h3>
+                        </div>
+                        <div class="route-info">
+                            <div class="route-stat">
+                                <span class="label">Distance</span>
+                                <span class="value" id="route-distance">-- km</span>
+                            </div>
+                            <div class="route-stat">
+                                <span class="label">ETA</span>
+                                <span class="value" id="route-eta">-- mins</span>
+                            </div>
+                        </div>
+                        <button class="btn-outline w-full" id="btn-emergency-trigger">Enable Emergency Priority</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="main.js"></script>
+</body>
+</html>
